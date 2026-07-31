@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>جزوات علوم آزمایشگاهی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --panel:#EFF8FE;
+    --panel-2:#E4F3FD;
+    --sky:#3FA9F5;
+    --sky-deep:#1C7FC7;
+    --sky-ink:#0E4E76;
+    --ink:#132430;
+    --ink-soft:#5C7686;
+    --line:#D9ECFA;
+    --line-strong:#B9DEF4;
+    --white:#FFFFFF;
+    --danger:#C9503F;
+    --ok:#1F7A55;
+    --radius:16px;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Vazirmatn', sans-serif;
+    line-height:1.75;
+    background-image: radial-gradient(circle at 1px 1px, rgba(63,169,245,0.16) 1px, transparent 0);
+    background-size: 24px 24px;
+    min-height:100vh;
+  }
+  a{color:inherit;}
+  button{font-family:inherit;}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 24px;}
+  @media(prefers-reduced-motion: reduce){ *{transition:none !important; animation:none !important;} }
+
+  /* ---------- header ---------- */
+  header.site{
+    position:sticky; top:0; z-index:40;
+    background:rgba(255,255,255,0.86);
+    backdrop-filter: blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:16px 0; gap:12px; flex-wrap:wrap;}
+  .brand{display:flex; align-items:center; gap:10px; cursor:pointer;}
+  .brand-mark{width:30px; height:30px; flex-shrink:0;}
+  .brand-text{font-weight:800; font-size:18px; letter-spacing:-.2px;}
+  .back-btn{
+    display:flex; align-items:center; gap:6px; font-size:13px; font-weight:700;
+    color:var(--sky-deep); background:var(--panel); border:1px solid var(--line-strong);
+    padding:8px 14px; border-radius:999px; cursor:pointer; transition:all .15s ease;
+  }
+  .back-btn:hover{background:var(--panel-2); border-color:var(--sky);}
+
+  /* ---------- hero ---------- */
+  .hero{padding:56px 0 36px; position:relative; overflow:hidden;}
+  .hero-deco{position:absolute; inset:0; pointer-events:none; opacity:.55;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700;
+    letter-spacing:.3px; color:var(--sky-deep);
+    background:var(--panel); border:1px solid var(--line-strong); border-radius:999px;
+    padding:5px 13px; margin-bottom:18px;
+  }
+  h1.title{font-size:40px; font-weight:800; margin:0 0 12px; letter-spacing:-1px; max-width:680px;}
+  .lede{font-size:16px; color:var(--ink-soft); max-width:560px; margin:0 0 20px;}
+  .local-note{
+    font-size:12.5px; color:var(--sky-ink); background:var(--panel); border:1px solid var(--line-strong);
+    border-radius:12px; padding:10px 14px; max-width:560px; margin:0 0 26px; display:flex; gap:8px; align-items:flex-start;
+  }
+  .stats{display:flex; gap:34px; flex-wrap:wrap;}
+  .stat b{display:block; font-size:26px; font-weight:800; color:var(--sky-deep);}
+  .stat span{font-size:12.5px; color:var(--ink-soft);}
+
+  /* ---------- groups / course grid ---------- */
+  .groups{padding:10px 0 70px;}
+  .group{margin-bottom:42px;}
+  .group-head{display:flex; align-items:baseline; gap:10px; margin-bottom:16px;}
+  .group-head h2{font-size:18px; font-weight:800; margin:0;}
+  .group-head .count{font-size:12px; color:var(--ink-soft);}
+  .group-head .rule{flex:1; height:1px; background:var(--line);}
+  .cards{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:14px;}
+  .card{
+    background:var(--white); border:1px solid var(--line); border-radius:var(--radius);
+    padding:18px 18px 16px; cursor:pointer; transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    position:relative;
+  }
+  .card:hover{transform:translateY(-3px); box-shadow:0 12px 26px rgba(28,127,199,.12); border-color:var(--sky);}
+  .card:focus-visible{outline:2px solid var(--sky); outline-offset:2px;}
+  .card .name{font-weight:700; font-size:15px; margin:0 0 10px;}
+  .card .tagrow{display:flex; gap:6px;}
+  .mini-tag{
+    font-family:var(--mono); font-size:10.5px; font-weight:700; color:var(--sky-deep);
+    background:var(--panel); border:1px dashed var(--line-strong); border-radius:6px; padding:2px 6px;
+  }
+
+  /* ---------- course detail (401-404 labels) ---------- */
+  .course-hero{padding:44px 0 8px;}
+  .course-hero .group-name{font-size:13px; font-weight:700; color:var(--sky-deep);}
+  .course-hero h1{font-size:32px; font-weight:800; margin:8px 0 6px; letter-spacing:-.5px;}
+  .course-hero p{color:var(--ink-soft); font-size:14.5px; margin:0;}
+
+  .labels{padding:30px 0 70px; display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:18px;}
+  .label-card{
+    background:var(--white); border:1px solid var(--line-strong); border-radius:14px;
+    padding:0; cursor:pointer; position:relative; overflow:hidden;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .label-card:hover{transform:translateY(-3px); box-shadow:0 14px 30px rgba(28,127,199,.14);}
+  .label-card:focus-visible{outline:2px solid var(--sky); outline-offset:2px;}
+  .label-stripe{height:8px; background:repeating-linear-gradient(-45deg, var(--sky), var(--sky) 6px, var(--panel-2) 6px, var(--panel-2) 12px);}
+  .label-body{padding:20px 18px 18px;}
+  .label-code{font-family:var(--mono); font-size:26px; font-weight:700; color:var(--sky-ink); letter-spacing:1px;}
+  .label-sub{font-size:12.5px; color:var(--ink-soft); margin-top:6px;}
+  .label-count{
+    margin-top:14px; display:inline-flex; align-items:center; gap:6px;
+    font-size:12px; font-weight:700; color:var(--sky-deep); background:var(--panel);
+    border-radius:999px; padding:4px 10px;
+  }
+
+  /* ---------- section view (file list) ---------- */
+  .section-hero{padding:40px 0 10px;}
+  .section-hero .crumb{font-size:13px; color:var(--ink-soft);}
+  .section-hero h1{font-size:28px; font-weight:800; margin:8px 0 4px; font-family:var(--mono); letter-spacing:1px;}
+
+  .panel{padding:26px 0 80px;}
+
+  .subtabs{display:flex; gap:8px; margin-bottom:20px; border-bottom:1px solid var(--line); padding-bottom:0;}
+  .subtab-btn{
+    font-size:13.5px; font-weight:700; color:var(--ink-soft); background:none; border:none;
+    padding:10px 6px; cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px; transition:all .15s ease;
+  }
+  .subtab-btn:hover{color:var(--sky-deep);}
+  .subtab-btn.active{color:var(--sky-deep); border-bottom-color:var(--sky);}
+
+  .professor-box{
+    display:flex; align-items:center; flex-wrap:wrap; gap:8px;
+    background:var(--panel); border:1px solid var(--line-strong); border-radius:12px;
+    padding:12px 14px; margin-bottom:16px;
+  }
+  .professor-label{font-size:12.5px; font-weight:700; color:var(--sky-ink); flex-shrink:0;}
+  .professor-input{
+    font-size:12px; font-family:inherit; flex:1; min-width:160px;
+    background:var(--white); border:1px solid var(--line-strong); border-radius:8px; padding:6px 10px; color:var(--ink);
+  }
+
+  .upload-box{
+    background:var(--panel); border:1px dashed var(--line-strong); border-radius:16px;
+    padding:20px; margin-bottom:26px; display:flex; flex-wrap:wrap; align-items:center; gap:12px;
+  }
+  .upload-box input[type=file], .upload-box input[type=password]{
+    flex:1; min-width:200px; font-size:13.5px; color:var(--ink-soft); font-family:inherit;
+    background:var(--white); border:1px solid var(--line-strong); border-radius:10px; padding:9px 12px;
+  }
+  .upload-btn{
+    background:var(--sky-deep); color:#fff; font-weight:700; font-size:13.5px; border:none;
+    border-radius:10px; padding:10px 18px; cursor:pointer; transition:background .15s ease;
+  }
+  .upload-btn:hover{background:var(--sky-ink);}
+  .upload-btn:disabled{opacity:.55; cursor:default;}
+  .upload-hint{width:100%; font-size:12px; color:var(--ink-soft);}
+  .upload-msg{width:100%; font-size:12.5px; padding:8px 10px; border-radius:8px; display:none;}
+  .upload-msg.err{background:#FBEAE7; color:var(--danger); display:block;}
+  .upload-msg.ok{background:#E5F5EE; color:var(--ok); display:block;}
+
+  .file-row{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    background:var(--white); border:1px solid var(--line); border-radius:12px;
+    padding:13px 16px; margin-bottom:10px;
+  }
+  .file-name{display:flex; align-items:center; gap:10px; font-size:13.5px; font-weight:600; overflow-wrap:anywhere;}
+  .file-meta{font-size:11.5px; color:var(--ink-soft); font-weight:400;}
+  .file-actions{display:flex; gap:8px; flex-shrink:0;}
+  .btn-mini{
+    font-size:12px; font-weight:700; border-radius:8px; padding:7px 12px;
+    border:1px solid var(--line-strong); background:var(--panel); cursor:pointer; color:var(--sky-deep);
+    transition:all .15s ease; text-decoration:none;
+  }
+  .btn-mini:hover{background:var(--panel-2);}
+  .btn-mini.danger{color:var(--danger); border-color:#F1CFC8; background:#FBEEEC;}
+  .btn-mini.danger:hover{background:#F7DEDA;}
+  .btn-mini:disabled{opacity:.5; cursor:default;}
+  .empty-note{font-size:13.5px; color:var(--ink-soft); text-align:center; padding:34px 10px; border:1px dashed var(--line); border-radius:14px;}
+
+  footer{padding:34px 0 60px; text-align:center; font-size:12px; color:var(--ink-soft);}
+
+  @media(max-width:600px){
+    h1.title{font-size:30px;}
+    .course-hero h1{font-size:26px;}
+    .hero{padding:40px 0 26px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <div class="brand" id="brandHome">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="19" stroke="#3FA9F5" stroke-width="2"/>
+        <path d="M16 10v8.5c0 1-.4 1.9-1.1 2.6L11.5 24.7c-1.4 1.4-.4 3.8 1.6 3.8h13.8c2 0 3-2.4 1.6-3.8l-3.4-3.6c-.7-.7-1.1-1.6-1.1-2.6V10" stroke="#1C7FC7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M14.5 10h9" stroke="#1C7FC7" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M14.5 22h11" stroke="#3FA9F5" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-text">جزوات علوم آزمایشگاهی</span>
+    </div>
+    <div id="navRight"></div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>ساخته‌شده برای دانشجویان علوم آزمایشگاهی — جزوات به‌صورت آنلاین و مشترک بین همه ذخیره می‌شن</footer>
+
+<script>
+/* =========================================================================
+   اتصال به Supabase (فضای ذخیره‌سازی مشترک و رایگان)
+   ========================================================================= */
+const SUPABASE_URL = "https://pnvsblzlhlffrxmvtdci.supabase.co";
+const SUPABASE_KEY = "sb_publishable_itEPkK56JNwHHxbypKyJLw_12TW5OAN";
+const BUCKET = "notes";
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const EDGE_FUNCTION_URL = `${SUPABASE_URL}/functions/v1/swift-endpoint`;
+
+function getStoredPassword(){ return sessionStorage.getItem("uploadPassword") || ""; }
+function isUploadUnlocked(){ return !!getStoredPassword(); }
+function lockUpload(){ sessionStorage.removeItem("uploadPassword"); }
+
+async function callGate(action, payload){
+  const res = await fetch(EDGE_FUNCTION_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${SUPABASE_KEY}`,
+      "apikey": SUPABASE_KEY
+    },
+    body: JSON.stringify({ action, password: getStoredPassword(), ...payload })
+  });
+  let data = {};
+  try{ data = await res.json(); }catch(e){}
+  if(res.status === 401 || (data && data.error === "wrong-password")){
+    lockUpload();
+    throw new Error("wrong-password");
+  }
+  if(!res.ok || (data && data.error)) throw new Error((data && data.error) || "request-failed");
+  return data;
+}
+
+/* =========================================================================
+   داده‌ی کوریکولوم
+   ========================================================================= */
+const GROUPS = [
+  { id:"basic", name:"علوم پایه",
+    courses:["فیزیک عمومی","شیمی عمومی و آلی","بیوشیمی عمومی","فیزیولوژی عمومی","آناتومی عمومی","بافت‌شناسی","ژنتیک پزشکی","بیوفیزیک پزشکی","آمار زیستی"] },
+  { id:"micro", name:"میکروب‌شناسی و ایمنی",
+    courses:["میکروب‌شناسی عمومی","باکتری‌شناسی پزشکی","ویروس‌شناسی پزشکی","قارچ‌شناسی پزشکی","انگل‌شناسی پزشکی","ایمونولوژی"] },
+  { id:"hema", name:"خون‌شناسی",
+    courses:["هماتولوژی ۱","هماتولوژی ۲","انعقاد خون","بانک خون و ایمونوهماتولوژی"] },
+  { id:"biochem", name:"بیوشیمی بالینی و آسیب‌شناسی",
+    courses:["بیوشیمی بالینی ۱","بیوشیمی بالینی ۲","آسیب‌شناسی بالینی","سیتولوژی و سیتوژنتیک","تجزیه دستگاهی"] },
+  { id:"applied", name:"دروس تخصصی و کاربردی",
+    courses:["اصول و تکنیک‌های آزمایشگاهی","کنترل کیفیت آزمایشگاه","تکنولوژی آزمایشگاه بالینی","مدیریت آزمایشگاه","روش تحقیق"] },
+  { id:"general", name:"دروس عمومی و کارآموزی",
+    courses:["زبان تخصصی","اخلاق حرفه‌ای","کارآموزی در عرصه"] },
+];
+const SECTIONS = ["401","402","403","404"];
+const MAX_FILE_BYTES = 20 * 1024 * 1024; // حداکثر حجم هر فایل
+
+function courseSlug(groupId, courseName){
+  const g = GROUPS.find(x=>x.id===groupId);
+  const idx = g ? g.courses.indexOf(courseName) : -1;
+  return `${groupId}-${idx}`;
+}
+function folderPath(groupId, courseName, section){
+  return `${courseSlug(groupId, courseName)}/${section}`;
+}
+function toFa(n){ return Number(n).toLocaleString("fa-IR"); }
+function fmtSize(bytes){
+  if(!bytes) return "";
+  if(bytes < 1024) return bytes + " B";
+  if(bytes < 1024*1024) return toFa(Math.round(bytes/1024)) + " KB";
+  return toFa((bytes/1024/1024).toFixed(1)) + " MB";
+}
+function fmtDate(ts){
+  try{ return new Date(ts).toLocaleDateString("fa-IR", { year:"numeric", month:"long", day:"numeric" }); }
+  catch(e){ return ""; }
+}
+
+/* =========================================================================
+   لایه‌ی ذخیره‌سازی — Supabase Storage (مشترک بین همه)
+   نام هر فایل داخل باکت: {id}__{encodeURIComponent(نام اصلی فایل)}
+   ========================================================================= */
+function parseObjectName(name){
+  const idx = name.indexOf("__");
+  if(idx === -1) return { id:name, original:name };
+  let original = name.slice(idx+2);
+  try{ original = decodeURIComponent(original); }catch(e){}
+  return { id:name.slice(0,idx), original };
+}
+
+async function listFiles(folder){
+  const { data, error } = await sb.storage.from(BUCKET).list(folder, {
+    limit:200, sortBy:{ column:"created_at", order:"desc" }
+  });
+  if(error) throw error;
+  return (data || []).filter(f => f && f.name && f.id && f.name !== PROFESSOR_FILE);
+}
+
+const PROFESSOR_FILE = "_professor.txt";
+
+async function setProfessorName(notesFolder, text){
+  await callGate("set-professor", { folder: notesFolder, text });
+}
+
+async function getProfessorName(notesFolder){
+  try{
+    const { data } = sb.storage.from(BUCKET).getPublicUrl(`${notesFolder}/${PROFESSOR_FILE}`);
+    const res = await fetch(data.publicUrl + "?t=" + Date.now(), { cache:"no-store" });
+    if(!res.ok) return "";
+    return (await res.text()).trim();
+  }catch(e){ return ""; }
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function fileToBase64(file){
+  return new Promise((resolve, reject)=>{
+    const reader = new FileReader();
+    reader.onload = ()=> resolve(reader.result.split(",")[1]);
+    reader.onerror = ()=> reject(new Error("read-failed"));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function uploadFile(folder, file){
+  const base64 = await fileToBase64(file);
+  await callGate("upload", { folder, fileName: file.name, fileBase64: base64, contentType: file.type || "application/pdf" });
+}
+
+async function deleteFile(folder, objectName){
+  await callGate("delete", { path: `${folder}/${objectName}` });
+}
+
+function getDownloadUrl(folder, objectName, displayName){
+  const { data } = sb.storage.from(BUCKET).getPublicUrl(`${folder}/${objectName}`, { download: displayName });
+  return data.publicUrl;
+}
+
+/* =========================================================================
+   مسیریابی ساده بر پایه‌ی location.hash
+   ========================================================================= */
+const app = document.getElementById("app");
+const navRight = document.getElementById("navRight");
+document.getElementById("brandHome").addEventListener("click", ()=> location.hash = "#/");
+
+window.addEventListener("hashchange", render);
+render();
+
+function parseHash(){
+  const h = location.hash.replace(/^#\/?/, "");
+  return h.split("/").filter(Boolean).map(decodeURIComponent);
+}
+
+async function render(){
+  const parts = parseHash();
+  if(parts[0] === "course" && parts[1] && parts[2]){
+    await renderCoursePage(parts[1], parts[2]);
+  } else if(parts[0] === "section" && parts[1] && parts[2] && parts[3]){
+    await renderSectionPage(parts[1], parts[2], parts[3]);
+  } else {
+    await renderHome();
+  }
+  window.scrollTo(0,0);
+}
+
+/* ---------------- خانه ---------------- */
+async function renderHome(){
+  navRight.innerHTML = "";
+  let totalCourses = 0;
+  GROUPS.forEach(g=> totalCourses += g.courses.length);
+
+  app.innerHTML = `
+    <section class="hero">
+      <div class="hero-deco">${decoScatter()}</div>
+      <div class="wrap">
+        <span class="eyebrow">${iconFlaskSmall()} کوریکولوم کارشناسی علوم آزمایشگاهی</span>
+        <h1 class="title">همه‌ی جزوات درسی، یک‌جا و مرتب‌شده</h1>
+        <p class="lede">جزوات هر درس رو در چهار بخش ۴۰۱ تا ۴۰۴ پیدا کن، دانلود کن یا جزوه‌ی خودت رو اضافه کن.</p>
+        <div class="local-note">${iconInfo()} <span>جزوات به‌صورت آنلاین و مشترک ذخیره می‌شن — هر چیزی که اضافه بشه، همون لحظه برای همه‌ی بازدیدکننده‌ها قابل دیدنه.</span></div>
+        <div class="stats">
+          <div class="stat"><b>${toFa(totalCourses)}</b><span>درس</span></div>
+          <div class="stat"><b>${toFa(GROUPS.length)}</b><span>گروه آموزشی</span></div>
+          <div class="stat"><b>۴</b><span>بخش برای هر درس</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="groups wrap">
+      ${GROUPS.map(g => `
+        <div class="group">
+          <div class="group-head">
+            <h2>${g.name}</h2>
+            <span class="count">${toFa(g.courses.length)} درس</span>
+            <span class="rule"></span>
+          </div>
+          <div class="cards">
+            ${g.courses.map(c => `
+              <div class="card" tabindex="0" role="button" data-group="${g.id}" data-course="${encodeURIComponent(c)}">
+                <p class="name">${c}</p>
+                <div class="tagrow">${SECTIONS.map(s=>`<span class="mini-tag">${s}</span>`).join("")}</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `).join("")}
+    </section>
+  `;
+
+  app.querySelectorAll(".card").forEach(card=>{
+    const go = ()=> location.hash = `#/course/${card.dataset.group}/${card.dataset.course}`;
+    card.addEventListener("click", go);
+    card.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } });
+  });
+}
+
+/* ---------------- صفحه‌ی درس (۴ برچسب) ---------------- */
+async function renderCoursePage(groupId, courseName){
+  const g = GROUPS.find(x=>x.id===groupId);
+  if(!g || !g.courses.includes(courseName)){ location.hash = "#/"; return; }
+
+  navRight.innerHTML = `<button class="back-btn">${iconBack()} بازگشت به خانه</button>`;
+  navRight.querySelector(".back-btn").addEventListener("click", ()=> location.hash = "#/");
+
+  app.innerHTML = `
+    <section class="course-hero wrap">
+      <span class="group-name">${g.name}</span>
+      <h1>${courseName}</h1>
+      <p>یکی از بخش‌های زیر رو انتخاب کن تا جزوات مربوط بهش رو ببینی یا جزوه‌ی جدید اضافه کنی.</p>
+    </section>
+    <section class="labels wrap">
+      ${SECTIONS.map(s=>`
+        <div class="label-card" tabindex="0" role="button" data-section="${s}">
+          <div class="label-stripe"></div>
+          <div class="label-body">
+            <div class="label-code">${s}</div>
+            <div class="label-sub">بخش ${toFa(SECTIONS.indexOf(s)+1)} از ۴</div>
+            <div class="label-count" id="count-${s}">در حال شمارش…</div>
+          </div>
+        </div>
+      `).join("")}
+    </section>
+  `;
+
+  app.querySelectorAll(".label-card").forEach(card=>{
+    const go = ()=> location.hash = `#/section/${groupId}/${encodeURIComponent(courseName)}/${card.dataset.section}`;
+    card.addEventListener("click", go);
+    card.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } });
+  });
+
+  SECTIONS.forEach(async s=>{
+    const el = document.getElementById(`count-${s}`);
+    try{
+      const base = folderPath(groupId, courseName, s);
+      const [notesArr, qArr] = await Promise.all([listFiles(`${base}/notes`), listFiles(`${base}/questions`)]);
+      const total = notesArr.length + qArr.length;
+      if(el) el.textContent = total ? `${toFa(total)} فایل` : "بدون فایل";
+    }catch(e){
+      if(el) el.textContent = "—";
+    }
+  });
+}
+
+/* ---------------- صفحه‌ی بخش (لیست فایل + آپلود) ---------------- */
+async function renderSectionPage(groupId, courseName, section){
+  const g = GROUPS.find(x=>x.id===groupId);
+  if(!g || !g.courses.includes(courseName) || !SECTIONS.includes(section)){ location.hash = "#/"; return; }
+  const baseFolder = folderPath(groupId, courseName, section);
+
+  navRight.innerHTML = `<button class="back-btn">${iconBack()} بازگشت به ${courseName}</button>`;
+  navRight.querySelector(".back-btn").addEventListener("click", ()=> location.hash = `#/course/${groupId}/${encodeURIComponent(courseName)}`);
+
+  app.innerHTML = `
+    <section class="section-hero wrap">
+      <div class="crumb">${g.name} / ${courseName}</div>
+      <h1>${section}</h1>
+    </section>
+    <section class="panel wrap">
+      <div class="subtabs">
+        <button class="subtab-btn active" data-tab="notes">جزوات</button>
+        <button class="subtab-btn" data-tab="questions">نمونه سوالات</button>
+      </div>
+      <div id="subtabContent"></div>
+    </section>
+  `;
+
+  app.querySelectorAll(".subtab-btn").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      if(btn.classList.contains("active")) return;
+      app.querySelectorAll(".subtab-btn").forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active");
+      renderSubTab(btn.dataset.tab, baseFolder);
+    });
+  });
+
+  renderSubTab("notes", baseFolder);
+}
+
+async function renderSubTab(tab, baseFolder){
+  const folder = `${baseFolder}/${tab === "notes" ? "notes" : "questions"}`;
+  const container = document.getElementById("subtabContent");
+
+  container.innerHTML = `
+    ${tab === "notes" ? `<div id="professorBlock" class="professor-box"><span style="font-size:12px; color:var(--ink-soft);">در حال بارگذاری نام استاد…</span></div>` : ""}
+    <div id="uploadArea"></div>
+    <div id="fileList"><p class="empty-note">در حال بارگذاری فایل‌ها…</p></div>
+  `;
+
+  if(tab === "notes"){
+    loadProfessorBlock(folder);
+  }
+
+  await refreshFileList(folder, tab);
+  mountUploadArea(folder, tab);
+}
+
+/* ---------------- بخش نام استاد (فقط داخل تب جزوات) ---------------- */
+async function loadProfessorBlock(notesFolder){
+  let name = "";
+  try{ name = await getProfessorName(notesFolder); }catch(e){ name = ""; }
+  renderProfessorBlock(notesFolder, name);
+}
+
+function renderProfessorBlock(notesFolder, name){
+  const block = document.getElementById("professorBlock");
+  if(!block) return;
+
+  if(isUploadUnlocked()){
+    block.innerHTML = `
+      <label class="professor-label">نام استاد</label>
+      <input type="text" id="profInput" class="professor-input" value="${escapeHtml(name)}" placeholder="مثلاً: دکتر ..." />
+      <button class="btn-mini" id="profSaveBtn">ذخیره</button>
+      <div class="upload-msg" id="profMsg"></div>
+    `;
+    document.getElementById("profSaveBtn").addEventListener("click", async ()=>{
+      const input = document.getElementById("profInput");
+      const msg = document.getElementById("profMsg");
+      let val = input.value.trim();
+      const words = val.split(/\s+/).filter(Boolean);
+      if(words.length > 20){ val = words.slice(0,20).join(" "); input.value = val; }
+      const btn = document.getElementById("profSaveBtn");
+      btn.disabled = true; btn.textContent = "در حال ذخیره…";
+      try{
+        await setProfessorName(notesFolder, val);
+        msg.className = "upload-msg ok"; msg.textContent = "ذخیره شد.";
+      }catch(e){
+        msg.className = "upload-msg err"; msg.textContent = "ذخیره با خطا مواجه شد.";
+      }finally{
+        btn.disabled = false; btn.textContent = "ذخیره";
+      }
+    });
+  } else {
+    block.innerHTML = name
+      ? `<span class="professor-label">استاد:</span><span class="professor-input" style="border:none; background:none; padding:0;">${escapeHtml(name)}</span>`
+      : `<span style="font-size:12px; color:var(--ink-soft);">نام استادی ثبت نشده.</span>`;
+  }
+}
+
+/* ---------------- محافظت آپلود/حذف با رمز عبور (بررسی واقعی سمت سرور) ---------------- */
+function mountUploadArea(folder, tab){
+  const el = document.getElementById("uploadArea");
+  if(!el) return;
+  const noun = tab === "questions" ? "نمونه سوال" : "جزوه";
+
+  if(isUploadUnlocked()){
+    el.innerHTML = `
+      <div class="upload-box">
+        <input type="file" id="fileInput" accept="application/pdf" />
+        <button class="upload-btn" id="uploadBtn">افزودن ${noun}</button>
+        <span class="upload-hint">فقط PDF، حداکثر حجم حدود ۲۰ مگابایت — به‌صورت آنلاین برای همه ذخیره می‌شه</span>
+        <div class="upload-msg" id="uploadMsg"></div>
+      </div>
+    `;
+    document.getElementById("uploadBtn").addEventListener("click", ()=> handleUpload(folder, tab));
+  } else {
+    el.innerHTML = `
+      <div class="upload-box">
+        <input type="password" id="unlockInput" placeholder="رمز عبور برای افزودن ${noun}" />
+        <button class="upload-btn" id="unlockBtn">ورود</button>
+        <span class="upload-hint">فقط با رمز عبور می‌شه فایل اضافه یا حذف کرد. دانلود برای همه آزاده.</span>
+        <div class="upload-msg" id="unlockMsg"></div>
+      </div>
+    `;
+    const tryUnlock = async ()=>{
+      const val = document.getElementById("unlockInput").value;
+      const msg = document.getElementById("unlockMsg");
+      const btn = document.getElementById("unlockBtn");
+      sessionStorage.setItem("uploadPassword", val);
+      btn.disabled = true; btn.textContent = "در حال بررسی…";
+      try{
+        await callGate("verify", {});
+        mountUploadArea(folder, tab);
+        refreshFileList(folder, tab);
+        if(tab === "notes"){ loadProfessorBlock(folder); }
+      }catch(e){
+        lockUpload();
+        msg.className = "upload-msg err";
+        msg.textContent = "رمز عبور اشتباهه.";
+        btn.disabled = false; btn.textContent = "ورود";
+      }
+    };
+    document.getElementById("unlockBtn").addEventListener("click", tryUnlock);
+    document.getElementById("unlockInput").addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); tryUnlock(); } });
+  }
+}
+
+async function refreshFileList(folder, tab){
+  const listEl = document.getElementById("fileList");
+  const noun = tab === "questions" ? "نمونه سوالی" : "جزوه‌ای";
+  let arr;
+  try{
+    arr = await listFiles(folder);
+  }catch(err){
+    listEl.innerHTML = `<p class="empty-note">خطا در دریافت فایل‌ها. اتصال اینترنت یا تنظیمات را بررسی کن.</p>`;
+    return;
+  }
+  if(!arr.length){
+    listEl.innerHTML = `<p class="empty-note">هنوز ${noun} برای این بخش اضافه نشده. اولین نفری باش که اضافه می‌کنه!</p>`;
+    return;
+  }
+  listEl.innerHTML = arr.map(f => {
+    const { original } = parseObjectName(f.name);
+    const size = f.metadata ? f.metadata.size : 0;
+    const created = f.created_at || f.updated_at;
+    return `
+      <div class="file-row" data-name="${f.name}">
+        <span class="file-name">${iconPdf()} ${original} <span class="file-meta">— ${fmtSize(size)} · ${fmtDate(created)}</span></span>
+        <span class="file-actions">
+          <a class="btn-mini dl" href="${getDownloadUrl(folder, f.name, original)}" target="_blank" rel="noopener">دانلود</a>
+          ${isUploadUnlocked() ? `<button class="btn-mini danger del">حذف</button>` : ""}
+        </span>
+      </div>
+    `;
+  }).join("");
+
+  listEl.querySelectorAll(".file-row").forEach(row=>{
+    const name = row.dataset.name;
+    const delBtn = row.querySelector(".del");
+    if(delBtn) delBtn.addEventListener("click", async (e)=>{
+      if(!confirm("این فایل حذف شود؟")) return;
+      const btn = e.currentTarget;
+      btn.disabled = true; btn.textContent = "در حال حذف…";
+      try{
+        await deleteFile(folder, name);
+        await refreshFileList(folder, tab);
+      }catch(err){
+        if(err.message === "wrong-password"){
+          alert("رمز عبورت منقضی شده. دوباره وارد کن.");
+          mountUploadArea(folder, tab);
+          refreshFileList(folder, tab);
+        } else {
+          alert("حذف فایل با خطا مواجه شد.");
+          btn.disabled = false; btn.textContent = "حذف";
+        }
+      }
+    });
+  });
+}
+
+async function handleUpload(folder, tab){
+  const input = document.getElementById("fileInput");
+  const msg = document.getElementById("uploadMsg");
+  const btn = document.getElementById("uploadBtn");
+  const file = input.files[0];
+  const noun = tab === "questions" ? "نمونه سوال" : "جزوه";
+  msg.className = "upload-msg"; msg.textContent = "";
+
+  if(!file){
+    msg.className = "upload-msg err"; msg.textContent = "لطفاً یک فایل PDF انتخاب کن.";
+    return;
+  }
+  if(file.size > MAX_FILE_BYTES){
+    msg.className = "upload-msg err";
+    msg.textContent = `حجم فایل خیلی زیاده (${fmtSize(file.size)}). حداکثر حجم مجاز حدود ۲۰ مگابایته.`;
+    return;
+  }
+
+  btn.disabled = true; btn.textContent = "در حال بارگذاری…";
+  try{
+    await uploadFile(folder, file);
+    msg.className = "upload-msg ok"; msg.textContent = `${noun} با موفقیت اضافه شد و برای همه قابل دیدنه.`;
+    input.value = "";
+    await refreshFileList(folder, tab);
+  }catch(err){
+    if(err.message === "wrong-password"){
+      mountUploadArea(folder, tab);
+      const newMsg = document.getElementById("unlockMsg");
+      if(newMsg){ newMsg.className = "upload-msg err"; newMsg.textContent = "رمز عبورت منقضی شده. دوباره وارد کن."; }
+      return;
+    }
+    msg.className = "upload-msg err";
+    msg.textContent = "بارگذاری فایل با خطا مواجه شد. اتصال اینترنت رو بررسی کن و دوباره امتحان کن.";
+  }finally{
+    if(document.getElementById("uploadBtn")){ btn.disabled = false; btn.textContent = `افزودن ${noun}`; }
+  }
+}
+
+/* ---------------- آیکون‌های خطی ---------------- */
+function iconBack(){
+  return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="vertical-align:-2px"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+function iconPdf(){
+  return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" style="vertical-align:-2px"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" stroke="#1C7FC7" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 3v4h4" stroke="#1C7FC7" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+}
+function iconFlaskSmall(){
+  return `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" style="vertical-align:-2px"><path d="M10 3v6.5L5 19a1.6 1.6 0 0 0 1.4 2.4h11.2A1.6 1.6 0 0 0 19 19l-5-9.5V3" stroke="#1C7FC7" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 3h6" stroke="#1C7FC7" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+}
+function iconInfo(){
+  return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" style="flex-shrink:0; margin-top:2px"><circle cx="12" cy="12" r="9" stroke="#1C7FC7" stroke-width="1.6"/><path d="M12 11v5" stroke="#1C7FC7" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="8" r="1" fill="#1C7FC7"/></svg>`;
+}
+function decoScatter(){
+  return `
+  <svg style="position:absolute; left:-30px; top:10px; opacity:.5" width="120" height="140" viewBox="0 0 120 140" fill="none">
+    <path d="M60 100c16 0 26-11 26-24 0-11-7-19-16-23V33h6V27H44v6h6v20c-9 4-16 12-16 23 0 13 10 24 26 24z" stroke="#3FA9F5" stroke-width="2"/>
+    <path d="M40 100h40" stroke="#3FA9F5" stroke-width="2" stroke-linecap="round"/>
+    <path d="M30 120h60" stroke="#B9DEF4" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+  <svg style="position:absolute; right:-10px; top:30px; opacity:.5" width="150" height="150" viewBox="0 0 150 150" fill="none">
+    <path d="M60 20v40c0 8-3 15-8 21l-24 27c-8 9-2 24 10 24h58c12 0 18-15 10-24l-24-27c-5-6-8-13-8-21V20" stroke="#3FA9F5" stroke-width="2"/>
+    <path d="M50 20h32" stroke="#3FA9F5" stroke-width="2" stroke-linecap="round"/>
+    <path d="M40 92h52" stroke="#B9DEF4" stroke-width="2"/>
+    <circle cx="66" cy="70" r="3" fill="#3FA9F5"/>
+    <circle cx="80" cy="80" r="2" fill="#3FA9F5"/>
+  </svg>
+  <svg style="position:absolute; left:36%; top:6px; opacity:.35" width="60" height="70" viewBox="0 0 60 70" fill="none">
+    <path d="M30 8c10 16 18 27 18 38a18 18 0 1 1-36 0c0-11 8-22 18-38z" stroke="#3FA9F5" stroke-width="2"/>
+  </svg>
+  `;
+}
+</script>
+</body>
+</html>
